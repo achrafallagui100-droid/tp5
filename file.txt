@@ -1,0 +1,61 @@
+uery GetAllTasks {
+  tasks {
+    id
+    title
+    description
+    completed
+  }
+}
+mutation AddNewTask {
+  addTask(
+    title: "Learn GraphQL"
+    description: "Write queries and mutations"
+    completed: false
+  ) {
+    id
+    title
+    completed
+  }
+}mutation MarkTaskCompleted {
+  completeTask(id: "1") {
+    id
+    title
+    completed
+  }
+}
+
+query Task($taskId: ID!) {
+  task(id: $taskId) {
+    
+  }
+}
+ //Postman  
+  New > Collection. Name it "GraphQL Lab".
+
+Add a Request to the collection. Set the method to POST and the URL to http://localhost:5000/graphql.
+
+Go to the Body tab, select GraphQL.
+
+Paste your query or mutation. Here are the ones you need to test:
+
+Query: Retrieve all users
+
+GraphQL
+query GetAllUsers {
+  users {
+    id
+    username
+    tasks {
+      title
+    }
+  }
+}
+Query: Retrieve a user by ID
+
+GraphQL
+query GetUserById {
+  user(id: "1") {
+    id
+    username
+  }
+}
